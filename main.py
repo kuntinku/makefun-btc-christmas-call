@@ -37,13 +37,18 @@ ENTRY = (
 )
 
 
+# The competition gates entry.txt at 1-800 characters. Enforced here so
+# an over-long call fails loudly at build time, not silently on the server.
+MAX_CHARS = 800
+
+
 def main() -> int:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     text = ENTRY.strip()
     encoded = text.encode("utf-8")
-    if not 1 <= len(text) <= 800:
+    if not 1 <= len(text) <= MAX_CHARS:
         print(f"entry is {len(text)} characters, must be 1-800", file=sys.stderr)
         return 1
     with open(path, "w", encoding="utf-8") as f:
